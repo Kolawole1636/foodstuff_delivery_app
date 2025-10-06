@@ -66,7 +66,7 @@ https://templatemo.com/tm-546-sixteen-clothing
             <ul class="navbar-nav ml-auto">
 
               <li class="nav-item active">
-                <a class="nav-link" href="{url 'home'}">Home
+                <a class="nav-link" href="{% url 'home' %}">Home
                   <span class="sr-only">(current)</span>
                 </a>
               </li>
@@ -130,6 +130,11 @@ https://templatemo.com/tm-546-sixteen-clothing
                 <a href="#"><h4>{{cart.productId.name}}</h4></a>
                 <h6>${{cart.productId.unitPrice}}</h6>
                 <p>Quantities:{{cart.quantityToOrder}}</p>
+
+                <a href="{% url 'addcart' cart.id %}" class="btn btn-info">+</a>
+                 <a href="{% url 'removecart' cart.id %}" class="btn btn-info">-</a>
+                <a href="{% url 'deletecart' cart.id %}" class="btn btn-danger">Delete From Cart</a>
+
 
               </div>
             </div>

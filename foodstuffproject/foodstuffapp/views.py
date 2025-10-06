@@ -61,6 +61,37 @@ def carts(request):
     return render(request, "cart.html", context={"carts": allcarts})
 
 
+def addcart(request, id):
+
+    cart = Cart.objects.get(pk=id)
+
+    cart.quantityToOrder += 1
+    cart.save()
+
+    return redirect("carts")
+
+
+def removecart(request, id):
+
+    cart = Cart.objects.get(pk=id)
+
+    cart.quantityToOrder -= 1
+    cart.save()
+
+    return redirect("carts")
+
+
+def deletecart(request, id):
+
+    cart = Cart.objects.get(pk=id)
+
+    cart.delete()
+
+    return redirect("carts")
+
+
+
+
 def searchproduct(request, id):
 
     cat = Category.objects.get(pk=id)
@@ -148,7 +179,7 @@ def purchase(request):
                   f'Block Number: {block}\n' \
                   f'Room Number: {room}\n'
 
-        recipient_list = ["ilelaboyeridwan@gmail.com"]  # Replace with recipient email(s)
+        recipient_list = ["ilelaboyeridwan@gmail.com", email]  # Replace with recipient email(s)
 
         send_mail(
             subject,
@@ -157,6 +188,11 @@ def purchase(request):
             recipient_list,
             fail_silently=False,  # Raise error if sending fails
         )
+
+        for item in products_in_cart:
+            item.delete()
+
+
 
 
         messages.info(request, f'Your Order Has Been Made Successfully! You Will Get Your Foodstuff Soon! Thanks')
